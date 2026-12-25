@@ -11,9 +11,16 @@ seed-paths: ["seeds"]
 macro-paths: ["macros"]
 clean-targets: ["target", "dbt_packages", "logs"]
 
-# В :memory:-режиме dbt заново регистрирует внешние upstream-модели как views.
-on-run-start:
-  - "{{ register_upstream_external_models() }}"
+flags:
+  send_anonymous_usage_stats: false
+
+# source_ingested_on не имеет значения по умолчанию: его передаёт запуск.
+vars:
+  period_start: 2000
+  period_end: 2022
+  period_split_year: 2010
+  comparison_country: DEU
+  max_life_expectancy_jump: 2.0
 
 models:
   itad_labs:
@@ -22,6 +29,10 @@ models:
       +materialized: external
       +format: parquet
     marts:
+      +tags: ["mart"]
+      +materialized: external
+      +format: parquet
+    metrics:
       +tags: ["mart"]
       +materialized: external
       +format: parquet

@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: staging
+    description: Значения индикаторов, прошедшие критические правила ЛР № 3.
+    columns:
+      - name: country_iso3
+        data_tests: [not_null]
+      - name: year
+        data_tests: [not_null]
+      - name: indicator_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [SP.DYN.LE00.IN, NY.GDP.PCAP.PP.KD, SH.XPD.CHEX.GD.ZS]
+  - name: quarantine
+    description: Одна строка на исключённую запись со всеми причинами.
+  - name: country_year
+    description: Витрина ЛР № 4, одна строка на страну и год.
+    columns:
+      - name: country_iso3
+        data_tests: [not_null]
+      - name: year
+        data_tests: [not_null]
+  - name: country_metrics
+    description: Изменение продолжительности жизни и рост ВВП по странам за 2000-2022 гг.
+    columns:
+      - name: country_iso3
+        data_tests: [not_null, unique]
+  - name: country_period_metrics
+    description: Те же метрики по подпериодам 2000-2010 и 2011-2022.
+  - name: overall_metrics
+    description: Среднее и медиана по странам.
+  - name: relation_values
+    description: Пары значений «страна - год» для диаграммы рассеяния.
+  - name: correlations
+    description: Корреляция уровней и корреляция изменений по странам.

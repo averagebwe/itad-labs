@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Неизменяемый снимок World Bank Indicators API для одной даты загрузки.
+    tables:
+      - name: world_bank_lookup
+        description: JSON из двух элементов (метаданные запроса и список записей).
+        config:
+          meta:
+            external_location: >-
+              read_text('s3://raw/world_bank_lookup/ingested_on={{ var("source_ingested_on") }}/world_bank_lookup.json')
